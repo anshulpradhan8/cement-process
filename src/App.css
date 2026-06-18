@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --wc-red:     #EC1C24;
+  --wc-red-dark:#c0181f;
+  --wc-black:   #111111;
+  --wc-dark:    #1a1a1a;
+  --wc-card:    rgba(255,255,255,0.96);
+  --wc-white:   #ffffff;
+  --wc-grey:    rgba(0,0,0,0.45);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background: #F0EDE8;
+  color: var(--wc-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes redPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(236,28,36,0.5); }
+  50%       { box-shadow: 0 0 0 8px rgba(236,28,36,0); }
+}
+
+/* ── Section entrance animations ── */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInFromLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes expandLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.88) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes badgeIn {
+  from { opacity: 0; transform: scale(0.75) rotate(-8deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Red sweep line that crosses the section on enter */
+@keyframes sectionSweep {
+  0%   { transform: translateX(-100%); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Illustration clip-path wipe */
+@keyframes revealFromLeft {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes revealFromRight {
+  from { clip-path: inset(0 0% 0 100%); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* CTA button bounce-in */
+@keyframes ctaBounceIn {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.95); }
+  60%  { transform: translateY(-3px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── SVG Illustration animations ── */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes spinSlowReverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes flamePulse {
+  0%,100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  35%      { transform: scaleY(1.14) scaleX(0.91); opacity: 0.88; }
+  65%      { transform: scaleY(0.94) scaleX(1.06); opacity: 0.95; }
+}
+@keyframes beltMove {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -20; }
+}
+@keyframes explosionPulse {
+  0%,100% { transform: scale(1);    opacity: 0.92; }
+  50%      { transform: scale(1.22); opacity: 0.6;  }
+}
+@keyframes explosionRing {
+  0%,100% { transform: scale(1);    opacity: 0.3; }
+  50%      { transform: scale(1.35); opacity: 0.1; }
+}
+@keyframes starTwinkle {
+  0%,100% { opacity: 0.15; }
+  50%      { opacity: 0.9; }
+}
+@keyframes particleDrift {
+  0%,100% { transform: translateY(0px);   opacity: 0.5; }
+  50%      { transform: translateY(-9px);  opacity: 1;   }
+}
+@keyframes ballFloat {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-5px); }
+}
+@keyframes glowBadge {
+  0%,100% { filter: brightness(1);   opacity: 0.9; }
+  50%      { filter: brightness(1.5); opacity: 1;   }
+}
+@keyframes siloFill {
+  0%,100% { opacity: 0.06; }
+  50%      { opacity: 0.15; }
+}
+@keyframes dashFlow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -30; }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #E5E2DC; }
+::-webkit-scrollbar-thumb {
+  background: var(--wc-red);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--wc-red-dark); }
+
+::selection {
+  background: rgba(236,28,36,0.18);
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .process-layout {
+    flex-direction: column !important;
+  }
+}
